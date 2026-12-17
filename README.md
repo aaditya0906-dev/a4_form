@@ -8,12 +8,11 @@ Zero-dependency lead capture experience built with Node.js built-in modules (`ht
 a4_form/
 ├── api/
 │   └── index.js          # Vercel Serverless Function entry point
-├── private/
-│   └── a4station-brochure.pdf
+├── assets/
+│   ├── a4station-brochure.pdf
+│   └── index.html        # Mobile-first landing page + modal lead form
 ├── public/
 │   └── cover-banner.jpg  # Promotional cover banner & og:image
-├── views/
-│   └── index.html        # Mobile-first landing page + modal lead form
 ├── .gitignore
 ├── package.json
 ├── README.md
@@ -24,7 +23,7 @@ a4_form/
 ## Deploy on Vercel
 
 1. Import this GitHub repository in **Vercel → Add New… → Project**.
-2. Leave **Framework Preset** as **Other** (no build command needed).
+2. Keep **Framework Preset** as **Other** (or **Node.js**, since `server.js` also exports the default handler).
 3. Add these **Environment Variables** in Vercel:
    - `GOOGLE_SCRIPT_URL`: Deployed Google Apps Script Web App URL (`https://script.google.com/macros/s/.../exec`)
    - `SHEET_SECRET`: Matching shared secret expected by your Apps Script `doPost`
