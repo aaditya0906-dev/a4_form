@@ -1,0 +1,15 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    { "source": "/", "destination": "/api/index?route=/" },
+    { "source": "/index.html", "destination": "/api/index?route=/" },
+    { "source": "/api/lead", "destination": "/api/index?route=/api/lead" },
+    { "source": "/brochure.pdf", "destination": "/api/index?route=/brochure.pdf" },
+    { "source": "/health", "destination": "/api/index?route=/health" }
+  ],
+  "functions": {
+    "api/index.js": {
+      "includeFiles": "{views/**,private/**}"
+    }
+  }
+}

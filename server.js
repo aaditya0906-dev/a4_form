@@ -2,8 +2,38 @@ import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
 
-const ROOT_DIR = import.meta.dirname ?? process.cwd();
-const INDEX_PATH = path.join(ROOT_DIR, "public", "index.html");
+function resolveRootDir() {
+  const cwd = process.cwd();
+  if (fs.existsSync(path.join(cwd, "views", "index.html"))) return cwd;
+  return import.meta.dirname ?? cwd;
+}
+
+function loadLocalEnv(envPath) {
+  if (!fs.existsSync(envPath)) return;
+  const lines = fs.readFileSync(envPath, "utf8").split(/\r?\n/);
+  for (const rawLine of lines) {
+    const line = rawLine.trim();
+    if (!line || line.startsWith("#")) continue;
+    const eqIndex = line.indexOf("=");
+    if (eqIndex <= 0) continue;
+    const key = line.slice(0, eqIndex).trim();
+    let value = line.slice(eqIndex + 1).trim();
+    if (
+      (value.startsWith('"') && value.endsWith('"')) ||
+      (value.startsWith("'") && value.endsWith("'"))
+    ) {
+      value = value.slice(1, -1);
+    }
+    if (process.env[key] === undefined) {
+      process.env[key] = value;
+    }
+  }
+}
+
+const ROOT_DIR = resolveRootDir();
+loadLocalEnv(path.join(ROOT_DIR, ".env"));
+
+const INDEX_PATH = path.join(ROOT_DIR, "views", "index.html");
 const COVER_PATH = path.join(ROOT_DIR, "public", "cover-banner.jpg");
 const PDF_PATH = path.join(ROOT_DIR, "private", "a4station-brochure.pdf");
 
@@ -32,7 +62,9 @@ function sendJson(res, statusCode, payload, extraHeaders = {}) {
 
 function getBaseUrl(req) {
   if (PUBLIC_BASE_URL) return PUBLIC_BASE_URL;
-  const hostHeader = String(req.headers["x-forwarded-host"] || req.headers.host || `localhost:${PORT}`).split(",")[0].trim();
+  const hostHeader = String(req.headers["x-forwarded-host"] || req.headers.host || `localhost:${PORT}`)
+    .split(",")[0]
+    .trim();
   const forwardedProto = String(req.headers["x-forwarded-proto"] || "").split(",")[0].trim();
   const isLocal = /^(localhost|127\.0\.0\.1)(:\d+)?$/i.test(hostHeader);
   const proto = forwardedProto || (isLocal ? "http" : "https");
@@ -45,6 +77,26 @@ function isHttpsRequest(req) {
 }
 
 function readJsonBody(req) {
+  // Handle runtimes (e.g. Vercel Node.js) that pre-parse JSON into req.body
+  if (req.body !== undefined) {
+    if (req.body && typeof req.body === "object" && !Array.isArray(req.body)) {
+      return Promise.resolve(req.body);
+    }
+    if (typeof req.body === "string") {
+      try {
+        const parsed = JSON.parse(req.body);
+        if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+          return Promise.resolve(parsed);
+        }
+      } catch {
+        // Fall through to invalid JSON rejection
+      }
+    }
+    const err = new Error("Invalid JSON object");
+    err.statusCode = 400;
+    return Promise.reject(err);
+  }
+
   return new Promise((resolve, reject) => {
     const chunks = [];
     let totalBytes = 0;
@@ -144,8 +196,10 @@ async function forwardToGoogleSheet(lead) {
   }
 }
 
-const server = http.createServer(async (req, res) => {
-  const urlPath = (req.url || "/").split("?")[0];
+export async function handleRequest(req, res) {
+  const [rawPath, rawQuery = ""] = (req.url || "/").split("?");
+  const queryParams = new URLSearchParams(rawQuery);
+  const urlPath = queryParams.get("route") || rawPath;
 
   if (req.method === "GET" && (urlPath === "/" || urlPath === "/index.html")) {
     try {
@@ -154,7 +208,7 @@ const server = http.createServer(async (req, res) => {
       const html = template.replaceAll("__OG_BASE_URL__", baseUrl);
       return sendText(res, 200, html, "text/html; charset=utf-8");
     } catch (err) {
-      console.error("[server] Failed to read public/index.html:", err.message);
+      console.error("[server] Failed to read views/index.html:", err.message);
       return sendText(res, 500, "Internal Server Error");
     }
   }
@@ -251,8 +305,10 @@ const server = http.createServer(async (req, res) => {
   }
 
   return sendText(res, 404, "Not Found");
-});
+}
 
-server.listen(PORT, () => {
-  console.log(`A4Station lead capture server running on http://localhost:${PORT}`);
-});
+if (!process.env.VERCEL) {
+  http.createServer(handleRequest).listen(PORT, () => {
+    console.log(`A4Station lead capture server running on http://localhost:${PORT}`);
+  });
+}
