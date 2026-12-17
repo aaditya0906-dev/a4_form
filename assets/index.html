@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Free A4Station Business Brochure</title>
-  <meta name="description" content="Discover the 24×7 Printing Machine Business. Explore how A4Station works, top kiosk locations, investment costs, and profit potential.">
+  <meta name="description" content="Discover the 24×7 Printing Machine Business. Share your details to view the A4Station partner brochure PDF.">
 
   <!-- Open Graph metadata for rich link previews (including Instagram DM where supported) -->
   <meta property="og:type" content="website">
@@ -25,7 +25,6 @@
   <style>
     :root {
       --navy: #0b1b3f;
-      --navy-soft: #142c61;
       --accent: #3b8cf0;
       --btn: #1d4fb3;
       --btn-hover: #153e91;
@@ -53,10 +52,10 @@
       display: grid;
       place-items: center;
       padding:
-        max(16px, env(safe-area-inset-top))
-        max(16px, env(safe-area-inset-right))
-        max(16px, env(safe-area-inset-bottom))
-        max(16px, env(safe-area-inset-left));
+        max(14px, env(safe-area-inset-top))
+        max(14px, env(safe-area-inset-right))
+        max(18px, env(safe-area-inset-bottom))
+        max(14px, env(safe-area-inset-left));
       background:
         radial-gradient(circle at 12% 10%, rgba(59, 140, 240, 0.12), transparent 42%),
         radial-gradient(circle at 88% 90%, rgba(29, 79, 179, 0.09), transparent 45%),
@@ -66,7 +65,7 @@
       line-height: 1.5;
     }
 
-    .landing-card {
+    .card {
       width: 100%;
       max-width: 460px;
       background: var(--surface);
@@ -92,18 +91,18 @@
 
     .banner-badge {
       position: absolute;
-      inset-block-start: 14px;
-      inset-inline-start: 14px;
+      inset-block-start: 12px;
+      inset-inline-start: 12px;
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      padding: 6px 12px;
+      padding: 5px 11px;
       border-radius: 999px;
       background: rgba(11, 27, 63, 0.82);
       border: 1px solid rgba(255, 255, 255, 0.18);
       backdrop-filter: blur(6px);
       color: #ffffff;
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       font-weight: 700;
       letter-spacing: 0.04em;
     }
@@ -116,7 +115,7 @@
     }
 
     .card-body {
-      padding: clamp(20px, 4.5vw, 28px);
+      padding: clamp(18px, 4.5vw, 28px);
     }
 
     .brand-row {
@@ -124,7 +123,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-block-end: 10px;
+      margin-block-end: 8px;
     }
 
     .brand {
@@ -148,159 +147,56 @@
     }
 
     .hero-title {
-      font-size: clamp(1.375rem, 1.1rem + 1.2vw, 1.65rem);
+      font-size: clamp(1.3125rem, 1.08rem + 1.15vw, 1.625rem);
       line-height: 1.22;
       letter-spacing: -0.02em;
       color: var(--navy);
     }
 
     .hero-sub {
-      margin-block-start: 6px;
-      font-size: 0.96875rem;
+      margin-block-start: 4px;
+      margin-block-end: 16px;
+      font-size: 0.9375rem;
       color: var(--text-muted);
     }
 
     .highlights {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-      margin-block: 18px 22px;
+      gap: 8px;
+      margin-block-end: 18px;
       list-style: none;
       padding: 0;
     }
 
     .highlight-item {
+      display: flex;
+      align-items: baseline;
+      gap: 7px;
       background: var(--surface-tint);
       border: 1px solid #e2ecfc;
-      border-radius: 12px;
-      padding: 10px 12px;
+      border-radius: 10px;
+      padding: 8px 10px;
     }
 
     .highlight-num {
-      display: block;
       font-size: 0.75rem;
       font-weight: 800;
       color: var(--accent);
-      margin-block-end: 2px;
+      flex-shrink: 0;
     }
 
     .highlight-text {
-      display: block;
-      font-size: 0.8125rem;
+      font-size: 0.8rem;
       font-weight: 600;
       color: var(--navy);
-      line-height: 1.3;
-    }
-
-    .cta-btn,
-    .submit-btn {
-      width: 100%;
-      min-height: 50px;
-      padding: 13px 20px;
-      border: 0;
-      border-radius: 999px;
-      background: var(--btn);
-      color: #ffffff;
-      font: inherit;
-      font-size: 1rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background-color 0.15s ease, transform 0.1s ease, opacity 0.15s ease;
-    }
-
-    .cta-btn:hover:not(:disabled),
-    .submit-btn:hover:not(:disabled) {
-      background: var(--btn-hover);
-    }
-
-    .cta-btn:active:not(:disabled),
-    .submit-btn:active:not(:disabled) {
-      transform: translateY(1px);
-    }
-
-    .cta-btn:focus-visible,
-    .submit-btn:focus-visible,
-    .close-btn:focus-visible,
-    input:focus-visible {
-      outline: 3px solid var(--accent);
-      outline-offset: 2px;
-    }
-
-    .trust-note {
-      margin-block-start: 12px;
-      text-align: center;
-      font-size: 0.8125rem;
-      color: var(--text-muted);
-    }
-
-    /* Native modal dialog */
-    dialog.lead-dialog {
-      width: min(440px, calc(100dvw - 28px));
-      max-height: calc(100dvh - 28px);
-      margin: auto;
-      padding: clamp(20px, 4vw, 28px);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      background: var(--surface);
-      color: var(--navy);
-      box-shadow: 0 24px 56px rgba(11, 27, 63, 0.22);
-    }
-
-    dialog.lead-dialog:modal {
-      overscroll-behavior: contain;
-    }
-
-    dialog.lead-dialog::backdrop {
-      background: rgba(11, 27, 63, 0.56);
-      backdrop-filter: blur(4px);
-      overflow: hidden;
-      overscroll-behavior: contain;
-    }
-
-    .dialog-header {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
-      margin-block-end: 6px;
-    }
-
-    .dialog-title {
-      font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.45rem);
       line-height: 1.25;
-      letter-spacing: -0.015em;
-      color: var(--navy);
-    }
-
-    .close-btn {
-      flex-shrink: 0;
-      width: 40px;
-      height: 40px;
-      display: grid;
-      place-items: center;
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      background: var(--surface-tint);
-      color: var(--navy);
-      font-size: 1.25rem;
-      line-height: 1;
-      cursor: pointer;
-    }
-
-    .close-btn:hover {
-      background: #e5eefc;
-    }
-
-    .dialog-sub {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      margin-block-end: 18px;
     }
 
     .field {
       display: flex;
       flex-direction: column;
-      margin-block-end: 15px;
+      margin-block-end: 14px;
     }
 
     label {
@@ -317,13 +213,13 @@
     .hint {
       font-size: 0.8125rem;
       color: var(--text-muted);
-      margin-block-end: 6px;
+      margin-block-end: 5px;
     }
 
     input {
       width: 100%;
       min-height: 48px;
-      padding: 12px 14px;
+      padding: 11px 14px;
       border: 1.5px solid var(--input-border);
       border-radius: 12px;
       background: var(--surface);
@@ -338,6 +234,8 @@
     }
 
     input:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
       border-color: var(--accent);
     }
 
@@ -352,7 +250,7 @@
 
     .field-error {
       display: none;
-      margin-block-start: 6px;
+      margin-block-start: 5px;
       font-size: 0.8125rem;
       font-weight: 500;
       color: var(--error);
@@ -363,7 +261,32 @@
     }
 
     .submit-btn {
-      margin-block-start: 6px;
+      width: 100%;
+      min-height: 50px;
+      margin-block-start: 4px;
+      padding: 13px 20px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--btn);
+      color: #ffffff;
+      font: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .submit-btn:hover:not(:disabled) {
+      background: var(--btn-hover);
+    }
+
+    .submit-btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .submit-btn:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
     }
 
     .submit-btn:disabled {
@@ -373,8 +296,8 @@
 
     .form-status {
       display: none;
-      margin-block-start: 14px;
-      padding: 12px 14px;
+      margin-block-start: 12px;
+      padding: 11px 13px;
       border-radius: 12px;
       font-size: 0.875rem;
       font-weight: 500;
@@ -394,6 +317,13 @@
       border: 1px solid #bce3cc;
     }
 
+    .trust-note {
+      margin-block-start: 12px;
+      text-align: center;
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+    }
+
     .visually-hidden:where(:not(:focus-within, :active)) {
       position: absolute !important;
       clip-path: inset(50%) !important;
@@ -406,7 +336,11 @@
       white-space: nowrap !important;
     }
 
-    @media (max-width: 360px) {
+    @media (max-width: 380px) {
+      .card {
+        border-radius: 18px;
+      }
+
       .highlights {
         grid-template-columns: 1fr;
       }
@@ -414,7 +348,6 @@
 
     @media (pointer: coarse) {
       input,
-      .cta-btn,
       .submit-btn {
         min-height: 52px;
       }
@@ -422,7 +355,7 @@
   </style>
 </head>
 <body>
-  <main class="landing-card">
+  <main class="card">
     <div class="banner-wrap">
       <img
         class="banner-img"
@@ -444,7 +377,7 @@
         <span class="tag">Partner Guide PDF</span>
       </div>
 
-      <h1 class="hero-title">Free A4Station Business Brochure</h1>
+      <h1 id="form-heading" class="hero-title">Free A4Station Business Brochure</h1>
       <p class="hero-sub">Discover the 24×7 Printing Machine Business</p>
 
       <ul class="highlights" aria-label="Brochure highlights">
@@ -458,7 +391,7 @@
         </li>
         <li class="highlight-item">
           <span class="highlight-num">03</span>
-          <span class="highlight-text">Investment &amp; expenses</span>
+          <span class="highlight-text">Investment &amp; costs</span>
         </li>
         <li class="highlight-item">
           <span class="highlight-num">04</span>
@@ -466,97 +399,70 @@
         </li>
       </ul>
 
-      <button
-        id="open-form-btn"
-        class="cta-btn"
-        type="button"
-        command="show-modal"
-        commandfor="lead-dialog"
-      >Open Form</button>
+      <form id="lead-form" action="/api/lead" method="POST" aria-labelledby="form-heading" novalidate>
+        <div class="field">
+          <label for="name">Full Name <span class="req" aria-hidden="true">*</span></label>
+          <input
+            id="name"
+            name="name"
+            type="text"
+            autocomplete="name"
+            enterkeyhint="next"
+            maxlength="100"
+            required
+            placeholder="Enter your full name"
+            data-error="name-error"
+          >
+          <p id="name-error" class="field-error">Please enter your full name.</p>
+        </div>
 
-      <p class="trust-note">Instant PDF access after submitting your details.</p>
+        <div class="field">
+          <label for="phone">Contact Number <span class="req" aria-hidden="true">*</span></label>
+          <span id="phone-hint" class="hint">10-digit Indian mobile number (starts with 6–9)</span>
+          <input
+            id="phone"
+            name="phone"
+            type="tel"
+            inputmode="numeric"
+            autocomplete="tel-national"
+            enterkeyhint="next"
+            maxlength="10"
+            pattern="[6-9][0-9]{9}"
+            required
+            placeholder="Enter 10-digit mobile number"
+            aria-describedby="phone-hint"
+            data-error="phone-error"
+          >
+          <p id="phone-error" class="field-error">Enter a valid 10-digit Indian mobile number (starts with 6–9).</p>
+        </div>
+
+        <div class="field">
+          <label for="location">Location <span class="req" aria-hidden="true">*</span></label>
+          <input
+            id="location"
+            name="location"
+            type="text"
+            autocomplete="address-level2"
+            enterkeyhint="done"
+            maxlength="120"
+            required
+            placeholder="Enter your city or location"
+            data-error="location-error"
+          >
+          <p id="location-error" class="field-error">Please enter your city or location.</p>
+        </div>
+
+        <button id="submit-btn" class="submit-btn" type="submit">Open PDF</button>
+
+        <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
+      </form>
+
+      <p class="trust-note">Fill in your details above to unlock and open the brochure PDF.</p>
     </div>
   </main>
 
-  <dialog id="lead-dialog" class="lead-dialog" closedby="any" aria-labelledby="dialog-title">
-    <div class="dialog-header">
-      <h1 id="dialog-title" class="dialog-title">Get the Partner Brochure</h1>
-      <button
-        id="close-form-btn"
-        class="close-btn"
-        type="button"
-        aria-label="Close form"
-        command="close"
-        commandfor="lead-dialog"
-      >&times;</button>
-    </div>
-    <p class="dialog-sub">Share your details to view the A4Station business brochure PDF.</p>
-
-    <form id="lead-form" action="/api/lead" method="POST" aria-labelledby="dialog-title" novalidate>
-      <div class="field">
-        <label for="name">Full Name <span class="req" aria-hidden="true">*</span></label>
-        <input
-          id="name"
-          name="name"
-          type="text"
-          autocomplete="name"
-          enterkeyhint="next"
-          maxlength="100"
-          required
-          autofocus
-          placeholder="Enter your full name"
-          data-error="name-error"
-        >
-        <p id="name-error" class="field-error">Please enter your full name.</p>
-      </div>
-
-      <div class="field">
-        <label for="phone">Contact Number <span class="req" aria-hidden="true">*</span></label>
-        <span id="phone-hint" class="hint">10-digit Indian mobile number (starts with 6–9)</span>
-        <input
-          id="phone"
-          name="phone"
-          type="tel"
-          inputmode="numeric"
-          autocomplete="tel-national"
-          enterkeyhint="next"
-          maxlength="10"
-          pattern="[6-9][0-9]{9}"
-          required
-          placeholder="Enter 10-digit mobile number"
-          aria-describedby="phone-hint"
-          data-error="phone-error"
-        >
-        <p id="phone-error" class="field-error">Enter a valid 10-digit Indian mobile number (starts with 6–9).</p>
-      </div>
-
-      <div class="field">
-        <label for="location">Location <span class="req" aria-hidden="true">*</span></label>
-        <input
-          id="location"
-          name="location"
-          type="text"
-          autocomplete="address-level2"
-          enterkeyhint="done"
-          maxlength="120"
-          required
-          placeholder="Enter your city or location"
-          data-error="location-error"
-        >
-        <p id="location-error" class="field-error">Please enter your city or location.</p>
-      </div>
-
-      <button id="submit-btn" class="submit-btn" type="submit">Open PDF</button>
-
-      <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
-    </form>
-  </dialog>
-
   <script>
     (() => {
-      const dialog = document.getElementById("lead-dialog");
-      const openBtn = document.getElementById("open-form-btn");
-      const closeBtn = document.getElementById("close-form-btn");
       const form = document.getElementById("lead-form");
       const submitBtn = document.getElementById("submit-btn");
       const statusBox = document.getElementById("form-status");
@@ -567,33 +473,6 @@
       const phoneRegex = /^[6-9]\d{9}$/;
       const supportsUserInvalid = CSS.supports("selector(:user-invalid)");
       let isSubmitting = false;
-
-      // Fallback for browsers without Invoker Commands (command/commandfor)
-      if (!("commandForElement" in HTMLButtonElement.prototype)) {
-        openBtn.addEventListener("click", () => {
-          if (!dialog.open) dialog.showModal();
-        });
-        closeBtn.addEventListener("click", () => {
-          if (dialog.open) dialog.close();
-        });
-      }
-
-      // Light-dismiss fallback for browsers without <dialog closedby="any">
-      if (!("closedBy" in HTMLDialogElement.prototype)) {
-        const isOutside = (e) => {
-          const r = dialog.getBoundingClientRect();
-          return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
-        };
-        let pressedOutside = false;
-        dialog.addEventListener("pointerdown", (e) => { pressedOutside = isOutside(e); });
-        dialog.addEventListener("pointerup", (e) => {
-          if (pressedOutside && isOutside(e) && dialog.open) dialog.close();
-        });
-      }
-
-      dialog.addEventListener("close", () => {
-        dialog.returnValue = "";
-      });
 
       // Single polite live region for deferred field-level announcements
       const announcer = document.createElement("div");
