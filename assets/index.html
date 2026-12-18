@@ -30,7 +30,6 @@
       --btn-hover: #153e91;
       --bg: #f3f7ff;
       --surface: #ffffff;
-      --surface-tint: #f6f9ff;
       --text-muted: #4f5e7b;
       --border: #d6e3f8;
       --input-border: #c5d4ec;
@@ -155,42 +154,9 @@
 
     .hero-sub {
       margin-block-start: 4px;
-      margin-block-end: 16px;
+      margin-block-end: 18px;
       font-size: 0.9375rem;
       color: var(--text-muted);
-    }
-
-    .highlights {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
-      margin-block-end: 18px;
-      list-style: none;
-      padding: 0;
-    }
-
-    .highlight-item {
-      display: flex;
-      align-items: baseline;
-      gap: 7px;
-      background: var(--surface-tint);
-      border: 1px solid #e2ecfc;
-      border-radius: 10px;
-      padding: 8px 10px;
-    }
-
-    .highlight-num {
-      font-size: 0.75rem;
-      font-weight: 800;
-      color: var(--accent);
-      flex-shrink: 0;
-    }
-
-    .highlight-text {
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--navy);
-      line-height: 1.25;
     }
 
     .field {
@@ -340,10 +306,6 @@
       .card {
         border-radius: 18px;
       }
-
-      .highlights {
-        grid-template-columns: 1fr;
-      }
     }
 
     @media (pointer: coarse) {
@@ -379,25 +341,6 @@
 
       <h1 id="form-heading" class="hero-title">Free A4Station Business Brochure</h1>
       <p class="hero-sub">Discover the 24×7 Printing Machine Business</p>
-
-      <ul class="highlights" aria-label="Brochure highlights">
-        <li class="highlight-item">
-          <span class="highlight-num">01</span>
-          <span class="highlight-text">How the kiosk works</span>
-        </li>
-        <li class="highlight-item">
-          <span class="highlight-num">02</span>
-          <span class="highlight-text">Best locations ranked</span>
-        </li>
-        <li class="highlight-item">
-          <span class="highlight-num">03</span>
-          <span class="highlight-text">Investment &amp; costs</span>
-        </li>
-        <li class="highlight-item">
-          <span class="highlight-num">04</span>
-          <span class="highlight-text">Profit &amp; launch plan</span>
-        </li>
-      </ul>
 
       <form id="lead-form" action="/api/lead" method="POST" aria-labelledby="form-heading" novalidate>
         <div class="field">
