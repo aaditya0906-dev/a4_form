@@ -9,7 +9,7 @@ a4_form/
 ├── api/
 │   └── index.js          # Vercel Serverless Function entry point
 ├── assets/
-│   ├── a4station-brochure.pdf
+│   ├── A4Station_Brochure.pdf
 │   └── index.html        # Mobile-first landing page + modal lead form
 ├── public/
 │   └── cover-banner.jpg  # Promotional cover banner & og:image

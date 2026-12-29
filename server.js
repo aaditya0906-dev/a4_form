@@ -29,7 +29,7 @@ loadLocalEnv(path.join(CWD, ".env"));
 
 const INDEX_PATH = path.join(CWD, "assets", "index.html");
 const COVER_PATH = path.join(CWD, "public", "cover-banner.jpg");
-const PDF_PATH = path.join(CWD, "assets", "a4station-brochure.pdf");
+const PDF_PATH = path.join(CWD, "assets", "A4Station_Brochure.pdf");
 
 const PORT = Number(process.env.PORT) || 3000;
 const GOOGLE_SCRIPT_URL = (process.env.GOOGLE_SCRIPT_URL || "").trim();
